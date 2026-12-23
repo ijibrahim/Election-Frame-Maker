@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#064e3b">
+    <title>প্রচার ফ্রেম অ্যাপ — ৩০+ ফ্রেম ও মার্কা</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- App Top Bar -->
+    <header class="app-header">
+        <div class="brand">
+            <i class="fa-solid fa-mobile-screen-button"></i>
+            <div>
+                <h1>প্রচার ফ্রেম স্টুডিও</h1>
+                <span id="active-frame-label">ফ্রেম ১/৩০</span>
+            </div>
+        </div>
+        <button id="quick-download-btn" class="header-dl-btn" title="ডাউনলোড">
+            <i class="fa-solid fa-download"></i>
+        </button>
+    </header>
+
+    <!-- Main App Shell -->
+    <main class="app-main">
+        <!-- Sticky Live Preview Area (Always visible on mobile app feel) -->
+        <section class="preview-stage">
+            <div class="poster-frame layout-banner" id="live-poster">
+                <!-- Banner Layout Elements -->
+                <div class="p-top" id="p-top">
+                    <span class="p-badge" id="p-badge">নির্বাচনী প্রচার</span>
+                    <div class="p-top-text">
+                        <div class="p-name" id="p-name">মহিউদ্দিন সেলিম</div>
+                        <div class="p-post" id="p-post">চেয়ারম্যান পদপ্রার্থী</div>
+                    </div>
+                    <div class="p-cand-wrap">
+                        <img id="p-cand-img"
+                            src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23e2e8f0'/><circle cx='50' cy='38' r='22' fill='%2364748b'/><path d='M18 92 C18 64, 82 64, 82 92 Z' fill='%2364748b'/></svg>"
+                            alt="প্রার্থী">
+                        <span class="p-cand-tag">প্রার্থী</span>
+                    </div>
+                </div>
+
+                <!-- Poster Layout Elements (Reference Image Inspired) -->
+                <div class="p-poster-header" id="p-poster-header">
+                    <div class="p-bismillah" id="p-bismillah">বিসমিল্লাহির রাহমানির রাহিম</div>
+                    <div class="p-council" id="p-council">আসন্ন ০৯নং শুভরপুর ইউনিয়ন পরিষদ</div>
+                    <div class="p-election-boxes">
+                        <span>নি</span><span>র্বা</span><span>চ</span><span>নে</span>
+                    </div>
+                    <div class="p-nomination" id="p-nomination">জনগণের মনোনীত প্রার্থী</div>
+                </div>
+
+                <!-- Center Image Zone -->
+                <div class="p-center" id="p-center">
+                    <img id="p-camp-img" src="" alt="" style="display:none;">
+                    <div class="p-placeholder" id="p-placeholder">
+                        <i class="fa-regular fa-image"></i>
+                        <span>প্রচারণার ছবি (ডেইলি আপডেট)</span>
+                    </div>
+
+                    <!-- Reference Circle Portrait + Side Callouts -->
+                    <div class="p-poster-body" id="p-poster-body">
+                        <div class="p-quote-left" id="p-quote-left">“সৎ লোকের শাসন চাই, ন্যায়বিচার চাই”</div>
+                        <div class="p-circle-portrait" id="p-circle-portrait">
+                            <img id="p-poster-cand"
+                                src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23e2e8f0'/><circle cx='50' cy='38' r='22' fill='%2364748b'/><path d='M18 92 C18 64, 82 64, 82 92 Z' fill='%2364748b'/></svg>"
+                                alt="প্রার্থী">
+                        </div>
+                        <div class="p-call-right" id="p-call-right">চলো একসাথে গড়ি<br><strong>শুভরপুর ইউনিয়ন</strong>
+                        </div>
+                    </div>
+
+                    <!-- Marka / Symbol Badge on Image -->
+                    <div class="p-marka-badge" id="p-marka-badge">
+                        <img id="p-marka-img" src="" alt="" style="display:none;">
+                        <i class="fa-solid fa-award" id="p-marka-icon"></i>
+                        <span id="p-marka-label">মার্কা</span>
+                    </div>
+
+                    <!-- Poster Bottom Ribbons -->
+                    <div class="p-poster-ribbons" id="p-poster-ribbons">
+                        <div class="ribbon-name" id="p-ribbon-name">মহিউদ্দিন সেলিম</div>
+                        <div class="ribbon-post" id="p-ribbon-post">চেয়ারম্যান পদপ্রার্থী</div>
+                    </div>
+                </div>
+
+                <!-- Banner Footer -->
+                <div class="p-bottom" id="p-bottom">
+                    <div class="p-ornament" id="p-ornament">✦ নির্বাচনী প্রচার ✦</div>
+                    <div class="p-b-title" id="p-b-title">চেয়ারম্যান পদপ্রার্থী</div>
+                    <div class="p-b-area" id="p-b-area">৯নং শুভরপুর ইউনিয়ন পরিষদ</div>
+                    <div class="p-b-sub" id="p-b-sub">ওয়ার্ড নং: ০৩, গ্রাম: শুভরপুর</div>
+                    <div class="p-b-slogan" id="p-b-slogan">প্রচারণায়: এলাকাবাসী</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- App Pages (Controlled by Bottom Navigation) -->
+        <section class="app-pages">
+            <!-- Page 1: Frames (Paged 10 per page + Category Filter) -->
+            <div class="page active" id="page-frames">
+                <div class="page-toolbar">
+                    <div class="filter-pills">
+                        <button class="pill active" data-filter="all">সব (৩০)</button>
+                        <button class="pill" data-filter="classic">ক্ল্যাসিক (২০)</button>
+                        <button class="pill" data-filter="poster">পোস্টার (৫)</button>
+                        <button class="pill" data-filter="marka">মার্কা (৫)</button>
+                    </div>
+                    <div class="pager">
+                        <button id="prev-page-btn" type="button"><i class="fa-solid fa-chevron-left"></i></button>
+                        <span id="page-indicator">পৃষ্ঠা ১/৩</span>
+                        <button id="next-page-btn" type="button"><i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+                </div>
+                <div class="frames-grid" id="frames-grid"></div>
+            </div>
+
+            <!-- Page 2: Media & Marka -->
+            <div class="page" id="page-media">
+                <div class="card-grid-3">
+                    <label class="upload-tile">
+                        <i class="fa-solid fa-user-tie"></i>
+                        <span>প্রার্থীর ছবি</span>
+                        <small id="cand-file-name">সিলেক্ট করুন</small>
+                        <input type="file" id="input-cand-img" accept="image/*">
+                    </label>
+                    <label class="upload-tile">
+                        <i class="fa-solid fa-panorama"></i>
+                        <span>প্রচারণার ছবি</span>
+                        <small id="camp-file-name">সিলেক্ট করুন</small>
+                        <input type="file" id="input-camp-img" accept="image/*">
+                    </label>
+                    <label class="upload-tile marka-tile">
+                        <i class="fa-solid fa-stamp"></i>
+                        <span>মার্কা / প্রতীক</span>
+                        <small id="marka-file-name">PNG/JPG</small>
+                        <input type="file" id="input-marka-img" accept="image/*">
+                    </label>
+                </div>
+
+                <div class="control-card">
+                    <div class="field-row">
+                        <label>মার্কার নাম</label>
+                        <input type="text" id="input-marka-name" value="মার্কা">
+                    </div>
+                    <div class="slider-row">
+                        <div class="slider-head"><span>মার্কার সাইজ</span><span id="marka-size-val">76px</span></div>
+                        <input type="range" id="slider-marka-size" min="44" max="130" value="76">
+                    </div>
+                    <div class="slider-row">
+                        <div class="slider-head"><span>ছবি জুম</span><span id="zoom-val">100%</span></div>
+                        <input type="range" id="slider-zoom" min="60" max="240" value="100">
+                    </div>
+                    <div class="slider-row">
+                        <div class="slider-head"><span>উপরে/নিচে</span><span id="y-val">0px</span></div>
+                        <input type="range" id="slider-y" min="-140" max="140" value="0">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page 3: Editable Texts -->
+            <div class="page" id="page-text">
+                <div class="form-grid">
+                    <div class="field">
+                        <label>প্রার্থীর নাম</label>
+                        <input type="text" id="input-name" value="মহিউদ্দিন সেলিম">
+                    </div>
+                    <div class="field">
+                        <label>পদবি</label>
+                        <input type="text" id="input-post" value="চেয়ারম্যান পদপ্রার্থী">
+                    </div>
+                    <div class="field">
+                        <label>ইউনিয়ন / এলাকা</label>
+                        <input type="text" id="input-area" value="৯নং শুভরপুর ইউনিয়ন পরিষদ">
+                    </div>
+                    <div class="field">
+                        <label>ওয়ার্ড ও গ্রাম</label>
+                        <input type="text" id="input-sub" value="ওয়ার্ড নং: ০৩, গ্রাম: শুভরপুর">
+                    </div>
+                    <div class="field">
+                        <label>প্রচারণায়</label>
+                        <input type="text" id="input-slogan" value="প্রচারণায়: এলাকাবাসী">
+                    </div>
+                    <div class="field">
+                        <label>বাম দিকের স্লোগান (পোস্টার)</label>
+                        <input type="text" id="input-quote" value="“সৎ লোকের শাসন চাই, ন্যায়বিচার চাই”">
+                    </div>
+                    <div class="field">
+                        <label>ডান দিকের আহ্বান (পোস্টার)</label>
+                        <input type="text" id="input-call" value="চলো একসাথে গড়ি শুভরপুর ইউনিয়ন">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page 4: Export & Reset -->
+            <div class="page" id="page-export">
+                <div class="export-box">
+                    <p>১:১ স্কয়ার (1200×1200 HD PNG) ফরম্যাটে ডাউনলোড হবে। কোনো AI ওয়াটারমার্ক বা মেটাডেটা থাকবে না।</p>
+                    <button id="download-btn" class="btn-export" type="button">
+                        <i class="fa-solid fa-download"></i> HD ফ্রেম ডাউনলোড করুন
+                    </button>
+                    <button id="reset-btn" class="btn-reset" type="button">
+                        <i class="fa-solid fa-rotate-left"></i> ডিফল্ট রিসেট
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- App Bottom Navigation -->
+    <nav class="bottom-nav">
+        <button class="nav-btn active" data-target="page-frames" type="button">
+            <i class="fa-solid fa-border-all"></i>
+            <span>ফ্রেম</span>
+        </button>
+        <button class="nav-btn" data-target="page-media" type="button">
+            <i class="fa-solid fa-stamp"></i>
+            <span>ছবি ও মার্কা</span>
+        </button>
+        <button class="nav-btn" data-target="page-text" type="button">
+            <i class="fa-solid fa-pen-to-square"></i>
+            <span>লেখা</span>
+        </button>
+        <button class="nav-btn" data-target="page-export" type="button">
+            <i class="fa-solid fa-circle-down"></i>
+            <span>সেভ</span>
+        </button>
+    </nav>
+
+    <script src="frames.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
