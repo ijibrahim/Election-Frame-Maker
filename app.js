@@ -412,4 +412,63 @@ document.addEventListener("DOMContentLoaded", () => {
     applyFrame(getActiveFrame());
     syncTexts();
     updateTransforms();
+
+    // 
+
+    // counter logic start
+    const SHEET_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxrPRrwdcyTjj-2n5Y4wvRbydrBEfYVT-5czpMEUpk3hf0Tm1_uBsMcMQCk1Ek7FEPq/exec';
+    const SHEET_TAB = 'election_frame'; // নতুন ট্যাবের নাম
+    const counterEl = document.getElementById('genCounter');
+
+    function getDeviceType() {
+        const ua = navigator.userAgent || '';
+        if (/iPhone|iPad|iPod/i.test(ua)) return 'iOS';
+        if (/Android/i.test(ua)) return 'Android';
+        return 'Desktop';
+    }
+
+    function renderCount(total) {
+        if (!counterEl) return;
+        const bnTotal = Number(total || 0).toLocaleString('bn-BD');
+        counterEl.textContent = `মোট ফ্রেম তৈরি হয়েছে: ${bnTotal}টি`;
+    }
+
+    async function loadSheetCount() {
+        try {
+            // GET রিকোয়েস্টে ?sheet=election_frame পাঠানো হচ্ছে
+            const url = `${SHEET_ENDPOINT}?sheet=${encodeURIComponent(SHEET_TAB)}&t=${Date.now()}`;
+            const res = await fetch(url, { cache: 'no-store' });
+            if (!res.ok) return;
+            const data = await res.json();
+            if (data && typeof data.total === 'number') {
+                renderCount(data.total);
+            }
+        } catch (_) { }
+    }
+
+    async function trackToSheet(action = 'download_final', frameId = '') {
+        const now = Date.now();
+        const last = Number(sessionStorage.getItem('last_sheet_gen_ts') || 0);
+        if (now - last < 2500) return;
+        sessionStorage.setItem('last_sheet_gen_ts', String(now));
+
+        const body = JSON.stringify({
+            sheet: SHEET_TAB, // POST ডেটাতেও ট্যাবের নাম পাঠানো হচ্ছে
+            action,
+            frame_id: String(frameId || ''),
+            device_type: getDeviceType(),
+            page_url: location.href
+        });
+
+        try {
+            await fetch(SHEET_ENDPOINT, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body
+            });
+            setTimeout(loadSheetCount, 1200);
+        } catch (_) { }
+    }
+    // counter logic end
 });
