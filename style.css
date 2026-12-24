@@ -14,10 +14,13 @@
     margin: 0;
     padding: 0;
     -webkit-tap-highlight-color: transparent;
+    font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
 }
 
 body {
-    font-family: 'Hind Siliguri', sans-serif;
+    font-family: 'Hind Siliguri',
+        'Noto Sans Bengali',
+        sans-serif;
     background: var(--bg);
     color: var(--text);
     height: 100dvh;
@@ -133,8 +136,9 @@ body {
     font-weight: 700;
     line-height: 1.15;
     white-space: nowrap;
-    overflow: hidden;
+    /* overflow: hidden; */
     text-overflow: ellipsis;
+    font-family: 'Tiro Bangla', 'Hind Siliguri', sans-serif;
 }
 
 .p-post {
@@ -151,12 +155,13 @@ body {
 }
 
 .p-cand-wrap img {
-    width: 40px;
-    height: 40px;
+    width: 45px;
+    height: 45px;
     border-radius: 50%;
     object-fit: cover;
     border: 2px solid var(--gold);
     background: #fff;
+    margin-top: 4px;
 }
 
 .p-cand-tag {
@@ -166,7 +171,10 @@ body {
     color: #fff;
     padding: 0 4px;
     border-radius: 3px;
-    margin-top: -4px;
+    margin-top: 6px;
+    font-family: 'Hind Siliguri',
+        'Noto Sans Bengali',
+        sans-serif;
 }
 
 .p-center {
@@ -483,15 +491,19 @@ body {
 
 .frame-card {
     background: var(--card);
+    color: var(--text);
     border: 2px solid var(--border);
     border-radius: 10px;
     padding: 7px;
     cursor: pointer;
     text-align: left;
+    appearance: none;
+    -webkit-appearance: none;
 }
 
 .frame-card.active {
     border-color: var(--gold);
+    background: #24324a;
 }
 
 .frame-swatch {
@@ -502,12 +514,17 @@ body {
 }
 
 .frame-card span {
+    color: var(--text);
     font-size: 0.76rem;
     font-weight: 600;
     display: block;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+}
+
+.frame-card.active span {
+    color: #fef08a;
 }
 
 .card-grid-3 {
@@ -648,4 +665,96 @@ input[type="range"] {
 .nav-btn.active {
     color: var(--accent);
     font-weight: 700;
+}
+
+
+/*  টাচ পয়েন্টার সাপোর্ট */
+
+.p-center,
+.p-cand-wrap img,
+.p-circle-portrait,
+.p-marka-badge {
+    touch-action: none;
+    /* মোবাইলে হাত দিয়ে টানলে পেজ স্ক্রল হবে না */
+    cursor: grab;
+}
+
+.p-center:active,
+.p-cand-wrap img:active,
+.p-circle-portrait:active,
+.p-marka-badge:active {
+    cursor: grabbing;
+}
+
+.target-pills {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.gesture-actions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+}
+
+.gesture-actions button {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 7px 6px;
+    border-radius: 8px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+
+.p-quote-left,
+.p-call-right {
+    width: 30%;
+    font-size: 7.5px;
+    font-weight: 700;
+    color: #052e16;
+    line-height: 1.28;
+    text-align: center;
+    white-space: pre-line;
+}
+
+.p-center,
+.p-cand-wrap img,
+.p-circle-portrait,
+.p-marka-badge,
+[data-drag-key] {
+    touch-action: none;
+    cursor: grab;
+    position: relative;
+}
+
+.p-center:active,
+.p-cand-wrap img:active,
+.p-circle-portrait:active,
+.p-marka-badge:active,
+[data-drag-key]:active {
+    cursor: grabbing;
+}
+
+.field-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 3px;
+}
+
+.toggle-mini {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.72rem;
+    color: var(--accent);
+    cursor: pointer;
+}
+
+.is-hidden-content {
+    display: none !important;
 }
